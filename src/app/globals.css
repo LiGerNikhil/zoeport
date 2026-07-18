@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  /* ── Primary: Emerald #0c831f ── */
+  --color-primary-50: #e6f7e8;
+  --color-primary-100: #c3efc8;
+  --color-primary-200: #9de6a4;
+  --color-primary-300: #6dda77;
+  --color-primary-400: #3dcc4a;
+  --color-primary-500: #0c831f;
+  --color-primary-600: #0a6e1a;
+  --color-primary-700: #085a15;
+  --color-primary-800: #064610;
+  --color-primary-900: #04320b;
+  --color-primary-950: #021e07;
+  --color-primary: var(--color-primary-500);
+
+  /* ── Neutral / surface ── */
+  --color-surface: #ffffff;
+  --color-surface-secondary: #f8fafb;
+  --color-surface-tertiary: #f1f5f7;
+  --color-border: #e2e8ed;
+  --color-border-light: #eef2f5;
+  --color-muted: #94a3b0;
+  --color-muted-foreground: #64748b;
+
+  /* ── Semantic ── */
+  --color-destructive: #dc2626;
+  --color-destructive-foreground: #ffffff;
+  --color-success: #16a34a;
+  --color-warning: #f59e0b;
+  --color-info: #0ea5e9;
+
+  /* ── Foreground / background ── */
+  --color-background: #ffffff;
+  --color-foreground: #0f172a;
+  --color-card: #ffffff;
+  --color-card-foreground: #0f172a;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #0f172a;
+  --color-secondary: #f1f5f7;
+  --color-secondary-foreground: #1e293b;
+  --color-accent: #f1f5f7;
+  --color-accent-foreground: #1e293b;
+  --color-input: #e2e8ed;
+  --color-ring: var(--color-primary-500);
+
+  /* ── Typography ── */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* ── Border radius ── */
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+  --radius-full: 9999px;
+
+  /* ── Shadows (emerald-tinted for brand cohesion) ── */
+  --shadow-xs: 0 1px 2px rgb(12 131 31 / 0.04);
+  --shadow-sm: 0 1px 3px rgb(12 131 31 / 0.06), 0 1px 2px rgb(12 131 31 / 0.04);
+  --shadow-md: 0 4px 6px rgb(12 131 31 / 0.06), 0 2px 4px rgb(12 131 31 / 0.04);
+  --shadow-lg: 0 10px 15px rgb(12 131 31 / 0.06), 0 4px 6px rgb(12 131 31 / 0.04);
+  --shadow-xl: 0 20px 25px rgb(12 131 31 / 0.08), 0 8px 10px rgb(12 131 31 / 0.04);
+  --shadow-2xl: 0 25px 50px rgb(12 131 31 / 0.12);
+
+  /* ── Spacing extensions ── */
+  --spacing-18: 4.5rem;
+  --spacing-22: 5.5rem;
+  --spacing-30: 7.5rem;
+  --spacing-36: 9rem;
+  --spacing-44: 11rem;
+
+  /* ── Animation ── */
+  --animate-in: in 0.2s ease-out;
+  --animate-out: out 0.15s ease-in;
+}
+
+@keyframes in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes out {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(4px); }
+}
+
+/* ── Base typography (mobile-first: 14-16px body) ── */
+html {
+  font-size: 15px;
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (width >= 640px) {
+  html { font-size: 16px; }
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-foreground);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Ensure scroll targets aren't hidden behind fixed bottom bars */
+  scroll-padding-bottom: 5rem;
+}
+
+/* ── Safe-area utilities ── */
+.safe-padding {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+.safe-padding-x {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+.safe-padding-y {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.safe-inset {
+  inset: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* ── Scrollbar styling ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: var(--radius-full);
+}
+
+/* ── Selection ── */
+::selection {
+  background-color: var(--color-primary-200);
+  color: var(--color-primary-900);
+}
+
+/* ── Card elevation system ── */
+.card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.card-elevated {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.card-flat {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-surface);
+}
+
+/* ── Brand accent glow for elevated interactive elements ── */
+.brand-ring {
+  box-shadow: 0 0 0 1px var(--color-primary-200), var(--shadow-sm);
+}
+
+/* ── Section spacing rhythm ── */
+.section-gap {
+  margin-bottom: 1.5rem;
+}
+
+.section-gap-sm {
+  margin-bottom: 1rem;
+}
+
+/* ── Dense row (Blinkit-style compact layout) ── */
+.dense-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+}
+
+.dense-row + .dense-row {
+  border-top: 1px solid var(--color-border-light);
+}

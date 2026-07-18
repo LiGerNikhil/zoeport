@@ -1,0 +1,82 @@
+"use client"
+
+import Link from "next/link"
+import { AddToCartButton } from "./add-to-cart-button"
+import { WishlistButton } from "./wishlist-button"
+import { formatCurrency } from "@/lib/utils"
+
+interface ProductData {
+  _id: string
+  name: string
+  slug?: string
+  price: number
+  comparePrice?: number | null
+  images: string[]
+  stock: number
+}
+
+interface ProductCardProps {
+  product: ProductData
+  className?: string
+}
+
+export function ProductCard({ product, className }: ProductCardProps) {
+  const hasDiscount = product.comparePrice && product.comparePrice > product.price
+  const discountPercent = hasDiscount
+    ? Math.round(((product.comparePrice! - product.price) / product.comparePrice!) * 100)
+    : 0
+
+  return (
+    <Link
+      href={`/products/${product.slug ?? product._id}`}
+      className={`group flex flex-col ${className ?? ""}`}
+    >
+      <div className="relative mb-2 aspect-square w-full overflow-hidden rounded-xl bg-surface">
+        <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary/10 to-primary/5 text-3xl font-bold text-primary/20">
+          {product.name.charAt(0)}
+        </div>
+
+        <WishlistButton
+          productId={product._id}
+          size="sm"
+          className="absolute right-1.5 top-1.5"
+        />
+
+        {hasDiscount && (
+          <span className="absolute left-1.5 top-1.5 rounded-md bg-destructive px-1.5 py-0.5 text-[10px] font-bold text-destructive-foreground">
+            -{discountPercent}%
+          </span>
+        )}
+      </div>
+
+      <h3 className="line-clamp-2 text-xs font-medium leading-snug text-foreground">
+        {product.name}
+      </h3>
+
+      <div className="mt-1 flex items-baseline gap-1.5">
+        <span className="text-sm font-bold text-foreground">
+          {formatCurrency(product.price)}
+        </span>
+        {hasDiscount && (
+          <span className="text-xs text-muted-foreground line-through">
+            {formatCurrency(product.comparePrice!)}
+          </span>
+        )}
+      </div>
+
+      {product.stock <= 5 && product.stock > 0 && (
+        <p className="mt-0.5 text-[10px] text-destructive">
+          Only {product.stock} left
+        </p>
+      )}
+
+      <div onClick={(e) => e.preventDefault()} className="mt-2">
+        <AddToCartButton
+          productId={product._id}
+          name={product.name}
+          price={product.price}
+        />
+      </div>
+    </Link>
+  )
+}
