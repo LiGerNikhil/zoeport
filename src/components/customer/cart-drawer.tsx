@@ -17,6 +17,7 @@ import { useCart } from "@/lib/cart-context"
 import { EmptyState } from "@/components/ui/empty-state"
 import { springSlideUp, fadeFast, fadeIn, slideUpIn, slideRightIn } from "@/lib/motion"
 import { formatCurrency } from "@/lib/utils"
+import { ProductImage } from "@/components/ui/product-image"
 
 interface CartDrawerProps {
   open: boolean
@@ -45,8 +46,8 @@ function CartLineItem({
   return (
     <div className="flex gap-3 py-3">
       {/* Thumb */}
-      <div className="size-16 shrink-0 overflow-hidden rounded-xl bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center text-xl font-bold text-primary/20">
-        {item.name.charAt(0)}
+      <div className="size-16 shrink-0 overflow-hidden rounded-xl bg-surface">
+        <ProductImage src={item.image} alt={item.name} />
       </div>
 
       {/* Info */}

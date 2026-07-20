@@ -38,6 +38,53 @@ const DeliverySlotSchema = new Schema<IDeliverySlot>(
   { _id: false },
 )
 
+/* ── Retailer Items Sub-schema ── */
+
+export interface IRetailerItemEntry {
+  retailer: mongoose.Types.ObjectId
+  items: Array<{
+    product: mongoose.Types.ObjectId
+    name: string
+    price: number
+    quantity: number
+    image?: string
+  }>
+  subtotal: number
+  status: string
+}
+
+const RetailerOrderItemSchema = new Schema(
+  {
+    product: { type: Schema.Types.ObjectId, ref: "Product", required: true },
+    name: { type: String, required: true },
+    price: { type: Number, required: true, min: 0 },
+    quantity: { type: Number, required: true, min: 1 },
+    image: String,
+  },
+  { _id: false },
+)
+
+const RetailerItemEntrySchema = new Schema<IRetailerItemEntry>(
+  {
+    retailer: { type: Schema.Types.ObjectId, ref: "User", required: true },
+    items: { type: [RetailerOrderItemSchema], required: true },
+    subtotal: { type: Number, required: true, min: 0 },
+    status: {
+      type: String,
+      enum: [
+        "pending",
+        "confirmed",
+        "processing",
+        "shipped",
+        "delivered",
+        "cancelled",
+      ],
+      default: "pending",
+    },
+  },
+  { _id: false },
+)
+
 /* ── Order Model ── */
 
 export type OrderStatus =
@@ -54,6 +101,12 @@ export type PaymentStatus =
   | "failed"
   | "refunded"
 
+export type DeliveryStatus =
+  | "pending"
+  | "picked_up"
+  | "out_for_delivery"
+  | "delivered"
+
 export interface IOrder extends Document {
   orderNumber: string
   user: mongoose.Types.ObjectId
@@ -67,6 +120,12 @@ export interface IOrder extends Document {
   tax: number
   shipping: number
   total: number
+  retailer?: mongoose.Types.ObjectId
+  retailerItems?: IRetailerItemEntry[]
+  deliveryStatus?: DeliveryStatus
+  deliveryPartner?: string
+  trackingNumber?: string
+  notes?: string
   createdAt: Date
   updatedAt: Date
 }
@@ -108,6 +167,16 @@ const OrderSchema = new Schema<IOrder>(
     tax: { type: Number, default: 0, min: 0 },
     shipping: { type: Number, default: 0, min: 0 },
     total: { type: Number, required: true, min: 0 },
+    retailer: { type: Schema.Types.ObjectId, ref: "User" },
+    retailerItems: { type: [RetailerItemEntrySchema], default: [] },
+    deliveryStatus: {
+      type: String,
+      enum: ["pending", "picked_up", "out_for_delivery", "delivered"],
+      default: "pending",
+    },
+    deliveryPartner: { type: String, trim: true },
+    trackingNumber: { type: String, trim: true },
+    notes: { type: String, trim: true },
   },
   { timestamps: true },
 )

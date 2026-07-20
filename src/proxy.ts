@@ -17,8 +17,13 @@ export default auth((req) => {
     if (role !== "admin") return NextResponse.redirect(new URL("/", req.nextUrl.origin))
   }
 
+  if (pathname.startsWith("/retailer")) {
+    if (!isLoggedIn) return NextResponse.redirect(loginUrl)
+    if (role !== "retailer") return NextResponse.redirect(new URL("/", req.nextUrl.origin))
+  }
+
   if ((pathname === "/login" || pathname === "/register") && isLoggedIn) {
-    const dest = role === "admin" ? "/admin" : "/"
+    const dest = role === "admin" ? "/admin" : role === "retailer" ? "/retailer" : "/"
     return NextResponse.redirect(new URL(dest, req.nextUrl.origin))
   }
 })

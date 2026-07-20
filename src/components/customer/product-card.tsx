@@ -4,6 +4,7 @@ import Link from "next/link"
 import { AddToCartButton } from "./add-to-cart-button"
 import { WishlistButton } from "./wishlist-button"
 import { formatCurrency } from "@/lib/utils"
+import { ProductImage } from "@/components/ui/product-image"
 
 interface ProductData {
   _id: string
@@ -32,9 +33,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
       className={`group flex flex-col ${className ?? ""}`}
     >
       <div className="relative mb-2 aspect-square w-full overflow-hidden rounded-xl bg-surface">
-        <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary/10 to-primary/5 text-3xl font-bold text-primary/20">
-          {product.name.charAt(0)}
-        </div>
+        <ProductImage src={product.images?.[0]} alt={product.name} />
 
         <WishlistButton
           productId={product._id}

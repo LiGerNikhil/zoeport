@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect, useCallback } from "react"
 import { motion } from "framer-motion"
 import { springStiff } from "@/lib/motion"
+import { ProductImage } from "@/components/ui/product-image"
 
 interface ProductGalleryProps {
   images: string[]
@@ -83,15 +84,7 @@ export function ProductGallery({ images, name }: ProductGalleryProps) {
             key={i}
             className="relative flex w-full shrink-0 items-center justify-center"
           >
-            {src === "placeholder" ? (
-              <div className="flex aspect-square w-full items-center justify-center bg-gradient-to-br from-primary/10 to-primary/5">
-                <span className="text-6xl font-bold text-primary/20">
-                  {name.charAt(0)}
-                </span>
-              </div>
-            ) : (
-              <div className="aspect-square w-full bg-cover bg-center" />
-            )}
+            <ProductImage src={src !== "placeholder" ? src : null} alt={name} className="aspect-square" />
           </div>
         ))}
       </motion.div>

@@ -66,10 +66,18 @@ export function Header({ onMenuToggle, menuOpen, onCartToggle, onSearchOpen }: H
               type="button"
               onClick={onMenuToggle}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
-              className="flex min-w-[44px] min-h-[44px] shrink-0 items-center justify-center rounded-full hover:bg-accent active:scale-95 transition-transform"
+              className="hidden md:flex min-w-[44px] min-h-[44px] shrink-0 items-center justify-center rounded-full hover:bg-accent active:scale-95 transition-transform"
             >
               {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
             </button>
+
+            <Link href="/" className="shrink-0">
+              <img
+                src="/images/logo.png"
+                alt="Zoeport"
+                className="h-8 w-auto md:h-9"
+              />
+            </Link>
 
             <Link
               href={session?.user ? "/account" : "/login"}
@@ -97,11 +105,26 @@ export function Header({ onMenuToggle, menuOpen, onCartToggle, onSearchOpen }: H
 
             <Link
               href="/wishlist"
-              className="flex min-w-[44px] min-h-[44px] shrink-0 items-center justify-center rounded-full hover:bg-accent active:scale-95 transition-transform text-muted-foreground"
+              className="hidden md:flex min-w-[44px] min-h-[44px] shrink-0 items-center justify-center rounded-full hover:bg-accent active:scale-95 transition-transform text-muted-foreground"
               aria-label="Wishlist"
             >
               <Heart className="size-5" />
             </Link>
+
+            {/* Mobile cart icon — visible only on mobile */}
+            <button
+              type="button"
+              onClick={onCartToggle}
+              className="flex md:hidden min-w-[44px] min-h-[44px] shrink-0 items-center justify-center rounded-full hover:bg-accent active:scale-95 transition-transform text-muted-foreground relative"
+              aria-label="Cart"
+            >
+              <ShoppingBag className="size-5" />
+              {itemCount > 0 && (
+                <span className="absolute -right-0.5 -top-0.5 flex min-w-[18px] h-[18px] items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground leading-none">
+                  {itemCount}
+                </span>
+              )}
+            </button>
 
             {/* Desktop cart icon — md+ only */}
             <button

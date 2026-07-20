@@ -44,26 +44,56 @@ export default async function ProductPage({
   return (
     <>
       <article className="pb-28">
-        {/* Gallery — bleeds edge-to-edge */}
-        <ProductGallery
-          images={(product.images as string[]) ?? []}
-          name={product.name as string}
-        />
-
-        <Container className="space-y-5 pt-5">
-          {/* Info block */}
-          <ProductInfo
+        {/* Mobile: stacked layout */}
+        <div className="md:hidden">
+          <ProductGallery
+            images={(product.images as string[]) ?? []}
             name={product.name as string}
-            price={product.price as number}
-            comparePrice={(product.comparePrice as number) ?? null}
-            description={(product.description as string) ?? null}
-            stock={product.stock as number}
-            unit={(product.unit as string) ?? null}
           />
+          <Container className="space-y-5 pt-5">
+            <ProductInfo
+              name={product.name as string}
+              price={product.price as number}
+              comparePrice={(product.comparePrice as number) ?? null}
+              description={(product.description as string) ?? null}
+              stock={product.stock as number}
+              unit={(product.unit as string) ?? null}
+            />
+            <RelatedProducts products={relatedProducts as any[]} />
+          </Container>
+        </div>
 
-          {/* Related */}
-          <RelatedProducts products={relatedProducts as any[]} />
-        </Container>
+        {/* Desktop: side-by-side layout */}
+        <div className="hidden md:block">
+          <Container>
+            <div className="grid grid-cols-2 gap-8 pt-6">
+              {/* Gallery — contained, no bleed */}
+              <div className="rounded-2xl overflow-hidden bg-surface">
+                <ProductGallery
+                  images={(product.images as string[]) ?? []}
+                  name={product.name as string}
+                />
+              </div>
+
+              {/* Info */}
+              <div className="space-y-5">
+                <ProductInfo
+                  name={product.name as string}
+                  price={product.price as number}
+                  comparePrice={(product.comparePrice as number) ?? null}
+                  description={(product.description as string) ?? null}
+                  stock={product.stock as number}
+                  unit={(product.unit as string) ?? null}
+                />
+              </div>
+            </div>
+
+            {/* Related */}
+            <div className="mt-10">
+              <RelatedProducts products={relatedProducts as any[]} />
+            </div>
+          </Container>
+        </div>
       </article>
 
       {/* Sticky bottom bar */}

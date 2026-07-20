@@ -6,6 +6,7 @@ import { useCart } from "@/lib/cart-context"
 import { BaggageClaim } from "lucide-react"
 import { EmptyState } from "@/components/ui/empty-state"
 import { ProgressHeader } from "./progress-header"
+import { CartReviewStep } from "./cart-review-step"
 import { AddressStep } from "./address-step"
 import { DeliveryStep } from "./delivery-step"
 import { PaymentStep } from "./payment-step"
@@ -17,7 +18,7 @@ interface DeliverySlot {
   time: string
 }
 
-const STEP_TITLES = ["Delivery address", "Delivery slot", "Payment", "Confirm"]
+const STEP_TITLES = ["Your cart", "Delivery address", "Delivery slot", "Payment", "Confirm"]
 
 interface CheckoutFlowProps {
   initialAddresses: IAddress[]
@@ -111,12 +112,16 @@ export function CheckoutFlow({ initialAddresses }: CheckoutFlowProps) {
     <div className="flex min-h-dvh flex-col">
       <ProgressHeader
         step={step}
-        totalSteps={4}
+        totalSteps={5}
         title={STEP_TITLES[step - 1]}
         onBack={goBack}
       />
 
       {step === 1 && (
+        <CartReviewStep onNext={() => setStep(2)} />
+      )}
+
+      {step === 2 && (
         <AddressStep
           addresses={addresses}
           selected={selectedAddress}
@@ -125,27 +130,27 @@ export function CheckoutFlow({ initialAddresses }: CheckoutFlowProps) {
             setAddresses((prev) => [...prev, addr])
             setSelectedAddress(addr)
           }}
-          onNext={() => setStep(2)}
-        />
-      )}
-
-      {step === 2 && (
-        <DeliveryStep
-          selected={deliverySlot}
-          onSelect={setDeliverySlot}
           onNext={() => setStep(3)}
         />
       )}
 
       {step === 3 && (
-        <PaymentStep
-          selected={paymentMethod}
-          onSelect={setPaymentMethod}
+        <DeliveryStep
+          selected={deliverySlot}
+          onSelect={setDeliverySlot}
           onNext={() => setStep(4)}
         />
       )}
 
       {step === 4 && (
+        <PaymentStep
+          selected={paymentMethod}
+          onSelect={setPaymentMethod}
+          onNext={() => setStep(5)}
+        />
+      )}
+
+      {step === 5 && (
         <ConfirmStep
           shippingAddress={selectedAddress ?? addresses.find((a) => a.isDefault) ?? addresses[0] ?? null}
           deliverySlot={deliverySlot}

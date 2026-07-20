@@ -7,6 +7,7 @@ import { formatCurrency } from "@/lib/utils"
 import { useWishlist } from "@/lib/wishlist-context"
 import { Container } from "@/components/layout/container"
 import { AddToCartButton } from "@/components/customer/add-to-cart-button"
+import { ProductImage } from "@/components/ui/product-image"
 
 interface WishlistItem {
   _id: string
@@ -122,11 +123,9 @@ export function WishlistPageClient() {
                 >
                   <Link
                     href={`/products/${product.slug ?? product._id}`}
-                    className="size-20 shrink-0 overflow-hidden rounded-xl bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center"
+                    className="size-20 shrink-0 overflow-hidden rounded-xl bg-surface"
                   >
-                    <span className="text-2xl font-bold text-primary/20">
-                      {product.name.charAt(0)}
-                    </span>
+                    <ProductImage src={product.images?.[0]} alt={product.name} />
                   </Link>
 
                   <div className="flex-1 min-w-0">

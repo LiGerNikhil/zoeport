@@ -5,6 +5,7 @@ import { Loader2 } from "lucide-react"
 import { formatCurrency } from "@/lib/utils"
 import { ErrorBanner } from "@/components/ui/error-banner"
 import type { IAddress } from "@/lib/db/models/user"
+import { ProductImage } from "@/components/ui/product-image"
 
 interface ConfirmStepProps {
   shippingAddress: IAddress
@@ -33,8 +34,8 @@ export function ConfirmStep({
       <div className="space-y-3">
         {items.map((item) => (
           <div key={item.id} className="flex gap-3">
-            <div className="size-12 shrink-0 rounded-xl bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center text-sm font-bold text-primary/20">
-              {item.name.charAt(0)}
+            <div className="size-12 shrink-0 overflow-hidden rounded-xl bg-surface">
+              <ProductImage src={item.image} alt={item.name} />
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium line-clamp-1">{item.name}</p>

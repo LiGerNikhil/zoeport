@@ -4,11 +4,11 @@ declare module "next-auth" {
   interface Session {
     user: {
       id: string
-      role: "customer" | "admin"
+      role: "customer" | "admin" | "retailer"
     } & DefaultSession["user"]
   }
 
   interface User {
-    role: "customer" | "admin"
+    role: "customer" | "admin" | "retailer"
   }
 }

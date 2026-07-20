@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion"
 import { X, Mail, Phone, Calendar, ShoppingBag, Heart, Package, ChevronRight, MapPin } from "lucide-react"
 import { springSlideIn } from "@/lib/motion"
 import { cn, formatCurrency } from "@/lib/utils"
+import { ProductImage } from "@/components/ui/product-image"
 
 interface UserDetail {
   _id: string
@@ -237,10 +238,8 @@ export function UserDetailPanel({ userId, onClose }: UserDetailPanelProps) {
                             key={item._id}
                             className="flex flex-col rounded-xl border border-border bg-surface p-3"
                           >
-                            <div className="aspect-square w-full rounded-lg bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center mb-2">
-                              <span className="text-lg font-bold text-primary/20">
-                                {item.name.charAt(0)}
-                              </span>
+                            <div className="aspect-square w-full overflow-hidden rounded-lg bg-surface mb-2">
+                              <ProductImage src={item.images?.[0]} alt={item.name} />
                             </div>
                             <p className="text-xs font-semibold line-clamp-2 leading-tight">
                               {item.name}

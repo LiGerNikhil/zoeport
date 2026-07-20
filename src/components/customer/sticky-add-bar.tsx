@@ -43,7 +43,7 @@ export function StickyAddBar({
   }
 
   return (
-    <div className="fixed bottom-0 inset-x-0 z-30 border-t border-border bg-background/95 backdrop-blur-lg pb-[env(safe-area-inset-bottom,0px)]">
+    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 backdrop-blur-lg md:bottom-0 bottom-14 pb-[env(safe-area-inset-bottom,0px)]">
       <div className="flex items-center gap-3 px-4 py-3">
         <button
           type="button"

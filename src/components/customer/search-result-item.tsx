@@ -2,6 +2,7 @@
 
 import { AddToCartButton } from "./add-to-cart-button"
 import { formatCurrency } from "@/lib/utils"
+import { ProductImage } from "@/components/ui/product-image"
 
 interface SearchResultItemProps {
   _id: string
@@ -33,6 +34,7 @@ export function SearchResultItem({
   name,
   price,
   comparePrice,
+  images,
   query,
 }: SearchResultItemProps) {
   const hasDiscount = comparePrice && comparePrice > price
@@ -40,8 +42,8 @@ export function SearchResultItem({
   return (
     <div className="flex items-center gap-3 py-2.5">
       {/* Thumbnail */}
-      <div className="size-14 shrink-0 overflow-hidden rounded-xl bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center text-lg font-bold text-primary/20">
-        {name.charAt(0)}
+      <div className="size-14 shrink-0 overflow-hidden rounded-xl bg-surface">
+        <ProductImage src={images?.[0]} alt={name} />
       </div>
 
       {/* Info */}

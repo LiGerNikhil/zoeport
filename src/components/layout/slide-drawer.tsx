@@ -4,17 +4,15 @@ import { useEffect } from "react"
 import Link from "next/link"
 import { motion, AnimatePresence } from "framer-motion"
 import { useSession, signOut, signIn } from "next-auth/react"
-import { X, Home, Grid3X3, ShoppingBag, User, LogIn, HelpCircle, LogOut } from "lucide-react"
+import { X, Home, Grid3X3, ShoppingBag, User, LogIn, HelpCircle, LogOut, Store, Heart, ShieldCheck, LayoutDashboard } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { springSlideIn, fadeFast, fadeIn } from "@/lib/motion"
 
-const navLinks = [
-  { label: "Home", href: "/", icon: Home },
-  { label: "Categories", href: "/categories", icon: Grid3X3 },
-  { label: "Account", href: "/account", icon: User },
-  { label: "Orders", href: "/orders", icon: ShoppingBag },
-  { label: "Help", href: "/help", icon: HelpCircle },
-]
+interface LinkItem {
+  label: string
+  href: string
+  icon: typeof Home
+}
 
 interface SlideDrawerProps {
   open: boolean
@@ -34,12 +32,49 @@ export function SlideDrawer({ open, onClose }: SlideDrawerProps) {
   }, [open])
 
   const user = session?.user
+  const role = user?.role
+
+  const navLinks: LinkItem[] = !user
+    ? [
+        { label: "Home", href: "/", icon: Home },
+        { label: "Categories", href: "/categories", icon: Grid3X3 },
+        { label: "Help", href: "/help", icon: HelpCircle },
+        { label: "Become a Retailer", href: "/become-a-retailer", icon: Store },
+      ]
+    : role === "admin"
+      ? [
+          { label: "Home", href: "/", icon: Home },
+          { label: "Categories", href: "/categories", icon: Grid3X3 },
+          { label: "Account", href: "/account", icon: User },
+          { label: "Orders", href: "/orders", icon: ShoppingBag },
+          { label: "Help", href: "/help", icon: HelpCircle },
+          { label: "Admin Dashboard", href: "/admin", icon: ShieldCheck },
+        ]
+      : role === "retailer"
+        ? [
+            { label: "Home", href: "/", icon: Home },
+            { label: "Categories", href: "/categories", icon: Grid3X3 },
+            { label: "Account", href: "/account", icon: User },
+            { label: "Orders", href: "/orders", icon: ShoppingBag },
+            { label: "Help", href: "/help", icon: HelpCircle },
+            { label: "Retailer Dashboard", href: "/retailer/dashboard", icon: LayoutDashboard },
+          ]
+        : [
+            { label: "Home", href: "/", icon: Home },
+            { label: "Categories", href: "/categories", icon: Grid3X3 },
+            { label: "Account", href: "/account", icon: User },
+            { label: "Orders", href: "/orders", icon: ShoppingBag },
+            { label: "Wishlist", href: "/wishlist", icon: Heart },
+            { label: "Help", href: "/help", icon: HelpCircle },
+            { label: "Become a Retailer", href: "/become-a-retailer", icon: Store },
+          ]
 
   return (
     <AnimatePresence>
       {open && (
         <>
           <motion.div
+            key="sd-backdrop"
             variants={fadeIn}
             initial="initial"
             animate="animate"
@@ -50,6 +85,7 @@ export function SlideDrawer({ open, onClose }: SlideDrawerProps) {
           />
 
           <motion.nav
+            key="sd-drawer"
             initial={{ x: "-100%" }}
             animate={{ x: 0 }}
             exit={{ x: "-100%" }}
@@ -58,7 +94,7 @@ export function SlideDrawer({ open, onClose }: SlideDrawerProps) {
           >
             <div className="flex items-center justify-between px-4 pt-4 pb-3">
               <Link
-                href="/account"
+                href={user ? "/account" : "/login"}
                 className="flex items-center gap-3"
                 onClick={onClose}
               >

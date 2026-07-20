@@ -6,6 +6,7 @@ import { Package, Truck, CheckCircle2, Clock } from "lucide-react"
 import { Container } from "@/components/layout/container"
 import { springGentle } from "@/lib/motion"
 import { formatCurrency } from "@/lib/utils"
+import { ProductImage } from "@/components/ui/product-image"
 
 interface OrderData {
   _id: string
@@ -155,8 +156,8 @@ export function OrderTrack({ initialData }: OrderTrackProps) {
         <div className="rounded-xl border border-border divide-y divide-border bg-surface shadow-sm">
           {data.items.map((item, i) => (
             <div key={i} className="flex items-center gap-3 px-4 py-3">
-              <div className="size-10 shrink-0 rounded-lg bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center text-xs font-bold text-primary/20">
-                {item.name.charAt(0)}
+              <div className="size-10 shrink-0 overflow-hidden rounded-lg bg-surface">
+                <ProductImage src={item.image} alt={item.name} />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium line-clamp-1">{item.name}</p>

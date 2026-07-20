@@ -7,6 +7,7 @@ import { AddToCartButton } from "./add-to-cart-button"
 import { StockBadge } from "./stock-badge"
 import { ProductGridSkeleton } from "./product-grid-skeleton"
 import { formatCurrency } from "@/lib/utils"
+import { ProductImage } from "@/components/ui/product-image"
 
 interface SubCategory {
   _id: string
@@ -124,8 +125,8 @@ export function CategoryProducts({
           <div className="grid grid-cols-2 gap-3">
             {products.map((p) => (
               <div key={p._id}>
-                <div className="relative mb-2 aspect-square w-full overflow-hidden rounded-xl bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center text-2xl font-bold text-primary/20">
-                  {p.name.charAt(0)}
+                <div className="relative mb-2 aspect-square w-full overflow-hidden rounded-xl bg-surface">
+                  <ProductImage src={p.images?.[0]} alt={p.name} />
                 </div>
 
                 <StockBadge stock={p.stock} className="mb-1" />

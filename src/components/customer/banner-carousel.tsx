@@ -81,8 +81,16 @@ export function BannerCarousel({ banners }: BannerCarouselProps) {
       >
         {banners.map((b) => (
           <div key={b._id} className="relative w-full shrink-0">
-            <div className="aspect-[2.2/1] w-full rounded-2xl bg-gradient-to-br from-primary/20 to-primary/5" />
-            <div className="absolute inset-0 flex flex-col justify-end p-5">
+            <div className="aspect-[2.2/1] w-full overflow-hidden rounded-2xl bg-gradient-to-br from-primary/20 to-primary/5">
+              {b.image ? (
+                <img
+                  src={b.image}
+                  alt={b.title}
+                  className="h-full w-full object-cover"
+                />
+              ) : null}
+            </div>
+            <div className="absolute inset-0 flex flex-col justify-end p-5 bg-gradient-to-t from-black/40 to-transparent rounded-2xl">
               <h2 className="text-lg font-bold text-foreground drop-shadow-sm">{b.title}</h2>
               {b.subtitle && (
                 <p className="mt-1 text-sm text-muted-foreground">{b.subtitle}</p>

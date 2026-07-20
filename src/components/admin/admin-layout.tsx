@@ -13,6 +13,7 @@ import {
   Users,
   Settings,
   ImageIcon,
+  Store,
   ChevronLeft,
   Menu,
   X,
@@ -36,6 +37,7 @@ const navItems: NavItem[] = [
   { label: "Orders", href: "/admin/orders", icon: ShoppingBag },
   { label: "Categories", href: "/admin/categories", icon: Grid3X3 },
   { label: "Users", href: "/admin/users", icon: Users },
+  { label: "Retailers", href: "/admin/retailers", icon: Store },
   { label: "Banners", href: "/admin/banners", icon: ImageIcon },
   { label: "Settings", href: "/admin/settings", icon: Settings },
 ]
@@ -309,6 +311,7 @@ export function AdminLayoutShell({ children }: { children: ReactNode }) {
         {mobileNavOpen && (
           <>
             <motion.div
+              key="admin-mobile-backdrop"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -316,6 +319,7 @@ export function AdminLayoutShell({ children }: { children: ReactNode }) {
               onClick={closeMobileNav}
             />
             <motion.aside
+              key="admin-mobile-drawer"
               initial={{ x: "-100%" }}
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
