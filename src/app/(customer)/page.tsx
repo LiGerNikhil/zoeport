@@ -38,8 +38,11 @@ export default async function CustomerHomePage() {
       {/* Banner carousel */}
       <BannerCarousel banners={banners} />
 
-      {/* Category chips */}
-      <CategoryChips categories={categories} />
+      {/* Category grid */}
+      <section>
+        <h2 className="mb-3 text-base font-bold text-foreground">Shop by Category</h2>
+        <CategoryChips categories={categories} />
+      </section>
 
       {/* Product shelves */}
       <div className="space-y-8">
