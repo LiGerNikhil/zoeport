@@ -44,19 +44,29 @@ export function LoginPageClient() {
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center px-5 py-12">
       <div className="w-full max-w-sm space-y-8">
-        {/* Brand */}
-        <div className="text-center space-y-2">
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">
-            Zoeport
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            Sign in to your account to continue
-          </p>
+        {/* Logo */}
+        <div className="flex flex-col items-center gap-4">
+          <Link href="/">
+            <img
+              src="/images/logo.png"
+              alt="Zoeport"
+              className="h-10 w-auto"
+            />
+          </Link>
+          <div className="text-center">
+            <h1 className="text-xl font-semibold tracking-tight text-foreground">
+              Welcome back
+            </h1>
+            <p className="text-sm text-muted-foreground mt-1">
+              Sign in to your account to continue
+            </p>
+          </div>
         </div>
 
         {error && <ErrorBanner message={error} />}
 
-        <form action={handleSubmit} className="space-y-5">
+        <div className="rounded-xl border border-border bg-card p-6 shadow-sm">
+          <form action={handleSubmit} className="space-y-5">
           <div className="space-y-2">
             <Label htmlFor="email">Email</Label>
             <div className="relative">
@@ -94,7 +104,8 @@ export function LoginPageClient() {
             {isPending && <Loader2 className="mr-2 size-4 animate-spin" />}
             Sign In
           </Button>
-        </form>
+          </form>
+        </div>
 
         <p className="text-center text-sm text-muted-foreground">
           Don&apos;t have an account?{" "}

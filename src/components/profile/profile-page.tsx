@@ -74,7 +74,7 @@ export function ProfilePage() {
       {/* Logout */}
       <button
         type="button"
-        onClick={() => signOut({ callbackUrl: "/" })}
+        onClick={() => signOut({ callbackUrl: `${window.location.origin}/` })}
         className="flex w-full items-center justify-center gap-2 rounded-xl border border-destructive/20 py-3 text-sm font-medium text-destructive hover:bg-destructive/5 active:scale-[0.98] transition-all"
       >
         <LogOut className="size-4" />
