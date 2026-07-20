@@ -47,6 +47,7 @@ export default async function CustomerHomePage() {
           <ProductShelf
             key={shelf.category._id as string}
             title={shelf.category.name as string}
+            slug={shelf.category.slug as string}
             products={shelf.products as any[]}
           />
         ))}

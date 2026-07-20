@@ -30,9 +30,9 @@ export function ProductCard({ product, className }: ProductCardProps) {
   return (
     <Link
       href={`/products/${product.slug ?? product._id}`}
-      className={`group flex flex-col ${className ?? ""}`}
+      className={`group flex h-full flex-col rounded-xl border border-border bg-card p-2 transition-shadow hover:shadow-sm ${className ?? ""}`}
     >
-      <div className="relative mb-2 aspect-square w-full overflow-hidden rounded-xl bg-surface">
+      <div className="relative mb-2 aspect-square w-full overflow-hidden rounded-lg bg-surface">
         <ProductImage src={product.images?.[0]} alt={product.name} />
 
         <WishlistButton
@@ -48,12 +48,12 @@ export function ProductCard({ product, className }: ProductCardProps) {
         )}
       </div>
 
-      <h3 className="line-clamp-2 text-xs font-medium leading-snug text-foreground">
+      <h3 className="line-clamp-2 min-h-[2.5em] text-xs font-medium leading-snug text-foreground md:text-sm">
         {product.name}
       </h3>
 
       <div className="mt-1 flex items-baseline gap-1.5">
-        <span className="text-sm font-bold text-foreground">
+        <span className="text-sm font-bold text-foreground md:text-base">
           {formatCurrency(product.price)}
         </span>
         {hasDiscount && (
@@ -69,7 +69,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
         </p>
       )}
 
-      <div onClick={(e) => e.preventDefault()} className="mt-2">
+      <div onClick={(e) => e.preventDefault()} className="mt-auto pt-2">
         <AddToCartButton
           productId={product._id}
           name={product.name}

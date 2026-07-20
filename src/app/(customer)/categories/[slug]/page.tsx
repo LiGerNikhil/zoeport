@@ -37,10 +37,22 @@ export default async function CategoryPage({
 
   const products = rawProducts.map(serialize)
 
+  const catName = (category as any).name
+  const catDesc = (category as any).description ?? ""
+
   return (
-    <Container className="py-4">
-      <div className="mb-4">
-        <h1 className="text-xl font-bold">{(category as any).name}</h1>
+    <Container className="py-3 md:py-4">
+      <div className="mb-3 md:mb-4">
+        <div className="flex items-start justify-between gap-2">
+          <div>
+            <h1 className="text-lg md:text-xl font-bold">{catName}</h1>
+            {catDesc && (
+              <p className="mt-0.5 text-xs md:text-sm text-muted-foreground line-clamp-2">
+                {catDesc}
+              </p>
+            )}
+          </div>
+        </div>
       </div>
 
       <CategoryProducts

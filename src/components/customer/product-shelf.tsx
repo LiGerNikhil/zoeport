@@ -1,4 +1,5 @@
 import { ChevronRight } from "lucide-react"
+import Link from "next/link"
 import { ProductCard } from "./product-card"
 
 interface ProductData {
@@ -12,10 +13,11 @@ interface ProductData {
 
 interface ProductShelfProps {
   title: string
+  slug: string
   products: ProductData[]
 }
 
-export function ProductShelf({ title, products }: ProductShelfProps) {
+export function ProductShelf({ title, slug, products }: ProductShelfProps) {
   if (products.length === 0) return null
 
   return (
@@ -23,13 +25,13 @@ export function ProductShelf({ title, products }: ProductShelfProps) {
       {/* Header */}
       <div className="mb-3 flex items-center justify-between">
         <h2 className="text-base font-bold text-foreground">{title}</h2>
-        <button
-          type="button"
+        <Link
+          href={`/categories/${slug}`}
           className="flex min-h-[44px] items-center gap-0.5 text-xs font-medium text-primary active:scale-95 transition-transform"
         >
           View all
           <ChevronRight className="size-3.5" />
-        </button>
+        </Link>
       </div>
 
       {/* Responsive grid: 2 cols mobile, 4 cols md, 6 cols lg */}

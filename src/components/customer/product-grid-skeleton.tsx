@@ -7,7 +7,7 @@ interface ProductGridSkeletonProps {
 
 export function ProductGridSkeleton({ className, count = 6 }: ProductGridSkeletonProps) {
   return (
-    <div className={cn("grid grid-cols-2 gap-3", className)}>
+    <div className={cn("grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4", className)}>
       {Array.from({ length: count }).map((_, i) => (
         <div key={i} className="animate-pulse">
           <div className="aspect-square w-full rounded-xl bg-muted" />
