@@ -172,7 +172,7 @@ export function RetailerLayoutShell({ children }: { children: ReactNode }) {
               </div>
               <button
                 type="button"
-                onClick={() => signOut({ callbackUrl: "/" })}
+                onClick={async () => { await signOut({ redirect: false }); window.location.href = "/" }}
                 className="flex min-w-[44px] min-h-[44px] items-center justify-center rounded-md hover:bg-accent text-muted-foreground hover:text-destructive transition-colors"
                 aria-label="Sign out"
               >
@@ -266,7 +266,7 @@ export function RetailerLayoutShell({ children }: { children: ReactNode }) {
                     </Link>
                     <button
                       type="button"
-                      onClick={() => signOut({ callbackUrl: "/" })}
+                      onClick={async () => { await signOut({ redirect: false }); window.location.href = "/" }}
                       className="flex w-full items-center gap-2 px-3 py-2.5 text-sm text-destructive hover:bg-accent"
                     >
                       <LogOut className="size-4" />
@@ -396,7 +396,7 @@ export function RetailerLayoutShell({ children }: { children: ReactNode }) {
                 </Link>
                 <button
                   type="button"
-                  onClick={() => signOut({ callbackUrl: "/" })}
+                  onClick={async () => { await signOut({ redirect: false }); window.location.href = "/" }}
                   className="flex w-full items-center gap-3.5 rounded-xl px-3.5 py-3 text-sm font-medium text-destructive hover:bg-accent min-h-[44px]"
                 >
                   <LogOut className="size-5" />

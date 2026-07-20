@@ -140,7 +140,7 @@ export function SlideDrawer({ open, onClose }: SlideDrawerProps) {
               {user ? (
                 <button
                   type="button"
-                  onClick={() => signOut({ callbackUrl: "/" })}
+                  onClick={async () => { await signOut({ redirect: false }); window.location.href = "/" }}
                   className={cn(
                     "flex w-full items-center justify-center gap-2 rounded-xl border border-destructive/20 py-3 text-sm font-medium text-destructive",
                     "active:scale-[0.97] transition-transform",
