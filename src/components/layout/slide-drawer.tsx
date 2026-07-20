@@ -3,7 +3,7 @@
 import { useEffect } from "react"
 import Link from "next/link"
 import { motion, AnimatePresence } from "framer-motion"
-import { useSession, signOut, signIn } from "next-auth/react"
+import { useSession, signOut } from "next-auth/react"
 import { X, Home, Grid3X3, ShoppingBag, User, LogIn, HelpCircle, LogOut, Store, Heart, ShieldCheck, LayoutDashboard } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { springSlideIn, fadeFast, fadeIn } from "@/lib/motion"
@@ -153,7 +153,9 @@ export function SlideDrawer({ open, onClose }: SlideDrawerProps) {
                 <div className="space-y-2">
                   <button
                     type="button"
-                    onClick={() => signIn()}
+                    onClick={() => {
+                      window.location.href = "/login?callbackUrl=" + encodeURIComponent(window.location.pathname)
+                    }}
                     className={cn(
                       "flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3 text-sm font-semibold text-primary-foreground",
                       "active:scale-[0.97] transition-transform",

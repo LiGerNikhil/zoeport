@@ -2,7 +2,7 @@
 
 import { useEffect } from "react"
 import { useRouter } from "next/navigation"
-import { useSession, signIn } from "next-auth/react"
+import { useSession } from "next-auth/react"
 import { motion, AnimatePresence } from "framer-motion"
 import {
   X,
@@ -221,7 +221,10 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
               <div className="space-y-2">
                 <button
                   type="button"
-                  onClick={() => signIn()}
+                  onClick={() => {
+                    onClose()
+                    window.location.href = "/login?callbackUrl=/checkout"
+                  }}
                   className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary text-sm font-semibold text-primary-foreground shadow-sm active:scale-[0.97] transition-transform"
                 >
                   <LogIn className="size-4" />

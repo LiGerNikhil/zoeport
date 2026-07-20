@@ -27,7 +27,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
 
         <main className="flex-1 pb-14 md:pb-0">{children}</main>
 
-        <BottomNavbar onSearchOpen={() => setSearchOpen(true)} />
+        <BottomNavbar onSearchOpen={() => setSearchOpen(true)} onCartToggle={() => setCartOpen((v) => !v)} />
         <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
         <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
       </WishlistProvider>

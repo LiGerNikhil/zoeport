@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils"
 
 interface BottomNavbarProps {
   onSearchOpen: () => void
+  onCartToggle: () => void
 }
 
 const NAV_ITEMS = [
@@ -15,7 +16,7 @@ const NAV_ITEMS = [
   { href: "/categories", label: "Categories", icon: LayoutGrid },
 ] as const
 
-export function BottomNavbar({ onSearchOpen }: BottomNavbarProps) {
+export function BottomNavbar({ onSearchOpen, onCartToggle }: BottomNavbarProps) {
   const pathname = usePathname()
   const { itemCount } = useCart()
 
@@ -50,14 +51,10 @@ export function BottomNavbar({ onSearchOpen }: BottomNavbarProps) {
           <span className="text-[10px] font-medium leading-none">Search</span>
         </button>
 
-        <Link
-          href="/checkout"
-          className={cn(
-            "relative flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] rounded-lg transition-colors",
-            pathname === "/checkout"
-              ? "text-primary"
-              : "text-muted-foreground hover:text-foreground",
-          )}
+        <button
+          type="button"
+          onClick={onCartToggle}
+          className="relative flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] rounded-lg text-muted-foreground hover:text-foreground transition-colors"
         >
           <div className="relative">
             <ShoppingBag className="size-5" />
@@ -68,7 +65,7 @@ export function BottomNavbar({ onSearchOpen }: BottomNavbarProps) {
             )}
           </div>
           <span className="text-[10px] font-medium leading-none">Cart</span>
-        </Link>
+        </button>
       </div>
     </nav>
   )
