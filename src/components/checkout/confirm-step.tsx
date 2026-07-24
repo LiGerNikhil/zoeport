@@ -73,7 +73,23 @@ export function ConfirmStep({
         {paymentMethod && (
           <div>
             <p className="text-xs font-medium text-muted-foreground">Payment</p>
-            <p className="text-sm capitalize">{paymentMethod === "cod" ? "Cash on Delivery" : paymentMethod}</p>
+            <p className="text-sm">
+              {paymentMethod === "cod"
+                ? "Cash on Delivery"
+                : paymentMethod === "upi"
+                  ? "UPI"
+                  : paymentMethod === "gpay"
+                    ? "Google Pay (GPay)"
+                    : paymentMethod === "phonepe"
+                      ? "PhonePe"
+                      : paymentMethod === "paytm"
+                        ? "Paytm"
+                        : paymentMethod === "card"
+                          ? "Credit / Debit Card"
+                          : paymentMethod === "netbanking"
+                            ? "Net Banking"
+                            : paymentMethod}
+            </p>
           </div>
         )}
       </div>

@@ -1,12 +1,24 @@
 "use client"
 
-import { CreditCard, Banknote, Landmark, ChevronRight } from "lucide-react"
+import {
+  CreditCard,
+  Banknote,
+  Landmark,
+  ChevronRight,
+  Smartphone,
+  Wallet,
+  CircleDollarSign,
+} from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const METHODS = [
-  { id: "card", label: "Credit / Debit Card", icon: CreditCard },
-  { id: "cod", label: "Cash on Delivery", icon: Banknote },
-  { id: "bank", label: "Bank Transfer", icon: Landmark },
+  { id: "upi", label: "UPI", sub: "Google Pay, PhonePe, Paytm, BHIM & more", icon: Smartphone },
+  { id: "gpay", label: "Google Pay (GPay)", sub: "Pay via Google Pay UPI", icon: CircleDollarSign },
+  { id: "phonepe", label: "PhonePe", sub: "Pay via PhonePe UPI", icon: Smartphone },
+  { id: "paytm", label: "Paytm", sub: "Pay via Paytm Wallet or UPI", icon: Wallet },
+  { id: "card", label: "Credit / Debit Card", sub: "Visa, Mastercard, Rupay & more", icon: CreditCard },
+  { id: "netbanking", label: "Net Banking", sub: "All major banks supported", icon: Landmark },
+  { id: "cod", label: "Cash on Delivery", sub: "Pay when your order arrives", icon: Banknote },
 ]
 
 interface PaymentStepProps {
@@ -39,10 +51,13 @@ export function PaymentStep({ selected, onSelect, onNext }: PaymentStepProps) {
                 selected === m.id ? "text-primary" : "text-muted-foreground",
               )}
             />
-            <span className="flex-1 text-left text-sm font-medium">{m.label}</span>
+            <div className="flex-1 text-left">
+              <p className="text-sm font-medium">{m.label}</p>
+              <p className="text-[11px] text-muted-foreground">{m.sub}</p>
+            </div>
             <div
               className={cn(
-                "size-5 rounded-full border-2 flex items-center justify-center",
+                "size-5 rounded-full border-2 flex items-center justify-center shrink-0",
                 selected === m.id ? "border-primary" : "border-muted",
               )}
             >

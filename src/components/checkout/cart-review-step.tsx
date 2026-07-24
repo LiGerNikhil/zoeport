@@ -3,6 +3,7 @@
 import { Plus, Minus, Trash2, ChevronRight, ShoppingBag } from "lucide-react"
 import { useCart } from "@/lib/cart-context"
 import { cn, formatCurrency } from "@/lib/utils"
+import { ProductImage } from "@/components/ui/product-image"
 
 interface CartReviewStepProps {
   onNext: () => void
@@ -32,17 +33,7 @@ export function CartReviewStep({ onNext }: CartReviewStepProps) {
           >
             {/* Thumb */}
             <div className="size-16 shrink-0 overflow-hidden rounded-lg bg-surface">
-              {item.image ? (
-                <img
-                  src={item.image}
-                  alt={item.name}
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary/10 to-primary/5 text-lg font-bold text-primary/20">
-                  {item.name.charAt(0)}
-                </div>
-              )}
+              <ProductImage src={item.image} alt={item.name} />
             </div>
 
             {/* Info */}

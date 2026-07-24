@@ -68,6 +68,7 @@ export function SearchResultItem({
         productId={_id}
         name={name}
         price={price}
+        image={images?.[0]}
         className="w-16 shrink-0"
       />
     </div>
