@@ -1,13 +1,14 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import Link from "next/link"
 import { motion, useScroll, useMotionValueEvent } from "framer-motion"
 import { useSession } from "next-auth/react"
-import { Search, MapPin, Menu, X, Heart, ShoppingBag } from "lucide-react"
+import { Search, MapPin, Menu, X, Heart, ShoppingBag, ChevronDown } from "lucide-react"
 import { cn, formatCurrency } from "@/lib/utils"
 import { Container } from "@/components/layout/container"
 import { useCart } from "@/lib/cart-context"
+import { useLocation } from "@/lib/location-context"
 
 interface HeaderProps {
   onMenuToggle: () => void
@@ -16,36 +17,14 @@ interface HeaderProps {
   onSearchOpen: () => void
 }
 
-interface SimpleAddress {
-  city: string
-  state: string
-  label?: string
-}
-
 const COLLAPSE_THRESHOLD = 60
 
 export function Header({ onMenuToggle, menuOpen, onCartToggle, onSearchOpen }: HeaderProps) {
   const [collapsed, setCollapsed] = useState(false)
-  const [defaultAddress, setDefaultAddress] = useState<SimpleAddress | null>(null)
   const { data: session } = useSession()
   const { scrollY } = useScroll()
   const { itemCount, subtotal } = useCart()
-
-  useEffect(() => {
-    if (!session?.user) {
-      setDefaultAddress(null)
-      return
-    }
-    fetch("/api/addresses")
-      .then((r) => r.ok ? r.json() : null)
-      .then((data) => {
-        if (data?.addresses?.length) {
-          const def = data.addresses.find((a: any) => a.isDefault) ?? data.addresses[0]
-          setDefaultAddress({ city: def.city, state: def.state, label: def.label })
-        }
-      })
-      .catch(() => {})
-  }, [session])
+  const { location, requestLocation } = useLocation()
 
   useMotionValueEvent(scrollY, "change", (y) => {
     setCollapsed(y > COLLAPSE_THRESHOLD)
@@ -79,27 +58,24 @@ export function Header({ onMenuToggle, menuOpen, onCartToggle, onSearchOpen }: H
               />
             </Link>
 
-            <Link
-              href={session?.user ? "/account" : "/login"}
+            <button
+              type="button"
+              onClick={requestLocation}
               className={cn(
                 "flex items-center gap-1.5 rounded-full border border-border px-3.5 py-1.5 text-sm font-medium transition-all duration-300 active:scale-95 overflow-hidden",
                 collapsed ? "opacity-0 pointer-events-none scale-95 w-0 px-0 border-transparent" : "opacity-100",
               )}
             >
               <MapPin className="size-4 shrink-0 text-primary" />
-              {defaultAddress ? (
-                <span className="flex items-center gap-1.5 min-w-0">
-                  {defaultAddress.label && (
-                    <span className="shrink-0 rounded-md bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold text-primary uppercase leading-none">
-                      {defaultAddress.label}
-                    </span>
-                  )}
-                  <span className="truncate">{defaultAddress.city}, {defaultAddress.state}</span>
+              {location ? (
+                <span className="flex items-center gap-1 min-w-0">
+                  <span className="truncate">{location.city}</span>
+                  <ChevronDown className="size-3 shrink-0 text-muted-foreground" />
                 </span>
               ) : (
-                <span className="truncate">{session?.user ? "Add address" : "Sign in"}</span>
+                <span className="truncate">Set location</span>
               )}
-            </Link>
+            </button>
 
             <div className="flex-1" />
 

@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next"
-import { fontSans, fontMono } from "@/lib/fonts"
 import { SessionProvider } from "next-auth/react"
 import "./globals.css"
 
@@ -27,10 +26,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${fontSans.variable} ${fontMono.variable} h-full antialiased`}
-    >
+    <html lang="en" className="h-full antialiased">
       <body className="min-h-dvh flex flex-col">
         <SessionProvider>{children}</SessionProvider>
       </body>
