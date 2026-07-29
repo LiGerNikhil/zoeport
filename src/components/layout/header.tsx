@@ -1,34 +1,47 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import Link from "next/link"
-import { motion, useScroll, useMotionValueEvent } from "framer-motion"
-import { useSession } from "next-auth/react"
-import { Search, MapPin, Menu, X, Heart, ShoppingBag, ChevronDown } from "lucide-react"
-import { cn, formatCurrency } from "@/lib/utils"
-import { Container } from "@/components/layout/container"
-import { useCart } from "@/lib/cart-context"
-import { useLocation } from "@/lib/location-context"
+import { useState } from "react";
+import Link from "next/link";
+import { motion, useScroll, useMotionValueEvent } from "framer-motion";
+import { useSession } from "next-auth/react";
+import {
+  Search,
+  MapPin,
+  Menu,
+  X,
+  Heart,
+  ShoppingBag,
+  ChevronDown,
+} from "lucide-react";
+import { cn, formatCurrency } from "@/lib/utils";
+import { Container } from "@/components/layout/container";
+import { useCart } from "@/lib/cart-context";
+import { useLocation } from "@/lib/location-context";
 
 interface HeaderProps {
-  onMenuToggle: () => void
-  menuOpen: boolean
-  onCartToggle: () => void
-  onSearchOpen: () => void
+  onMenuToggle: () => void;
+  menuOpen: boolean;
+  onCartToggle: () => void;
+  onSearchOpen: () => void;
 }
 
-const COLLAPSE_THRESHOLD = 60
+const COLLAPSE_THRESHOLD = 60;
 
-export function Header({ onMenuToggle, menuOpen, onCartToggle, onSearchOpen }: HeaderProps) {
-  const [collapsed, setCollapsed] = useState(false)
-  const { data: session } = useSession()
-  const { scrollY } = useScroll()
-  const { itemCount, subtotal } = useCart()
-  const { location, requestLocation } = useLocation()
+export function Header({
+  onMenuToggle,
+  menuOpen,
+  onCartToggle,
+  onSearchOpen,
+}: HeaderProps) {
+  const [collapsed, setCollapsed] = useState(false);
+  const { data: session } = useSession();
+  const { scrollY } = useScroll();
+  const { itemCount, subtotal } = useCart();
+  const { location, requestLocation } = useLocation();
 
   useMotionValueEvent(scrollY, "change", (y) => {
-    setCollapsed(y > COLLAPSE_THRESHOLD)
-  })
+    setCollapsed(y > COLLAPSE_THRESHOLD);
+  });
 
   return (
     <>
@@ -47,7 +60,11 @@ export function Header({ onMenuToggle, menuOpen, onCartToggle, onSearchOpen }: H
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               className="hidden md:flex min-w-[44px] min-h-[44px] shrink-0 items-center justify-center rounded-full hover:bg-accent active:scale-95 transition-transform"
             >
-              {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+              {menuOpen ? (
+                <X className="size-5" />
+              ) : (
+                <Menu className="size-5" />
+              )}
             </button>
 
             <Link href="/" className="shrink-0">
@@ -63,7 +80,9 @@ export function Header({ onMenuToggle, menuOpen, onCartToggle, onSearchOpen }: H
               onClick={requestLocation}
               className={cn(
                 "flex items-center gap-1.5 rounded-full border border-border px-3.5 py-1.5 text-sm font-medium transition-all duration-300 active:scale-95 overflow-hidden",
-                collapsed ? "opacity-0 pointer-events-none scale-95 w-0 px-0 border-transparent" : "opacity-100",
+                collapsed
+                  ? "opacity-0 pointer-events-none scale-95 w-0 px-0 border-transparent"
+                  : "opacity-100",
               )}
             >
               <MapPin className="size-4 shrink-0 text-primary" />
@@ -119,13 +138,23 @@ export function Header({ onMenuToggle, menuOpen, onCartToggle, onSearchOpen }: H
 
             {itemCount > 0 && (
               <span className="hidden md:block text-xs font-medium text-muted-foreground whitespace-nowrap">
-                {itemCount} item{itemCount !== 1 ? "s" : ""} | {formatCurrency(subtotal)}
+                {itemCount} item{itemCount !== 1 ? "s" : ""} |{" "}
+                {formatCurrency(subtotal)}
               </span>
             )}
 
+            <button
+              type="button"
+              onClick={onMenuToggle}
+              className="flex md:hidden min-w-[44px] min-h-[44px] shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground text-sm font-semibold active:scale-95 transition-transform"
+              aria-label="Open profile menu"
+            >
+              {session?.user?.name?.charAt(0) ?? "U"}
+            </button>
+
             <Link
               href="/account"
-              className="flex min-w-[44px] min-h-[44px] shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground text-sm font-semibold active:scale-95 transition-transform"
+              className="hidden md:flex min-w-[44px] min-h-[44px] shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground text-sm font-semibold active:scale-95 transition-transform"
               aria-label="Account"
             >
               {session?.user?.name?.charAt(0) ?? "U"}
@@ -149,5 +178,5 @@ export function Header({ onMenuToggle, menuOpen, onCartToggle, onSearchOpen }: H
         </Container>
       </motion.header>
     </>
-  )
+  );
 }

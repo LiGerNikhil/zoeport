@@ -25,7 +25,7 @@ const faqs = [
   {
     icon: MessageCircle,
     q: "How do I contact support?",
-    a: "You can reach us via email at support@zoeport.com or call us at +1 (555) 123-4567. Our support team is available Monday through Saturday, 8 AM to 8 PM.",
+    a: "You can reach us via email at info@zoeport.com or call us at +91 87968 60766. Our support team is available Monday through Saturday, 8 AM to 8 PM.",
   },
 ]
 
@@ -68,17 +68,17 @@ export default function HelpPage() {
           <p className="text-sm text-muted-foreground mt-1">
             Email us at{" "}
             <a
-              href="mailto:support@zoeport.com"
+              href="mailto:info@zoeport.com"
               className="text-primary font-medium hover:underline"
             >
-              support@zoeport.com
+              info@zoeport.com
             </a>{" "}
             or call{" "}
             <a
-              href="tel:+15551234567"
+              href="tel:+918796860766"
               className="text-primary font-medium hover:underline"
             >
-              +1 (555) 123-4567
+              +91 87968 60766
             </a>
           </p>
         </div>

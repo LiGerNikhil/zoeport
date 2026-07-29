@@ -10,6 +10,7 @@ import { BottomNavbar } from "./bottom-navbar"
 import { CartDrawer } from "@/components/customer/cart-drawer"
 import { SearchOverlay } from "@/components/customer/search-overlay"
 import { LocationPrompt } from "@/components/customer/location-prompt"
+import { Footer } from "./footer"
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -29,6 +30,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <SlideDrawer open={menuOpen} onClose={() => setMenuOpen(false)} />
 
           <main className="flex-1 pb-14 md:pb-0">{children}</main>
+
+          <Footer />
 
           <BottomNavbar onSearchOpen={() => setSearchOpen(true)} onCartToggle={() => setCartOpen((v) => !v)} />
           <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />

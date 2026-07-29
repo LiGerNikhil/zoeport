@@ -1,72 +1,72 @@
-"use client"
+"use client";
 
-import { useState, useEffect } from "react"
-import { motion, AnimatePresence } from "framer-motion"
-import { MapPin, Navigation, X, Loader2 } from "lucide-react"
-import { useLocation } from "@/lib/location-context"
-import { fadeIn, springSlideUp, fadeFast, slideUpIn } from "@/lib/motion"
-import { cn } from "@/lib/utils"
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { MapPin, Navigation, X, Loader2 } from "lucide-react";
+import { useLocation } from "@/lib/location-context";
+import { fadeIn, springSlideUp, fadeFast, slideUpIn } from "@/lib/motion";
+import { cn } from "@/lib/utils";
 
 export function LocationPrompt() {
-  const { hasPrompted, setLocation } = useLocation()
-  const [open, setOpen] = useState(false)
-  const [city, setCity] = useState("")
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState("")
+  const { hasPrompted, setLocation } = useLocation();
+  const [open, setOpen] = useState(false);
+  const [city, setCity] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     if (!hasPrompted) {
-      const t = setTimeout(() => setOpen(true), 800)
-      return () => clearTimeout(t)
+      const t = setTimeout(() => setOpen(true), 800);
+      return () => clearTimeout(t);
     }
-  }, [hasPrompted])
+  }, [hasPrompted]);
 
   function handleManual() {
-    const trimmed = city.trim()
+    const trimmed = city.trim();
     if (!trimmed) {
-      setError("Please enter your city")
-      return
+      setError("Please enter your city");
+      return;
     }
-    setLocation({ city: trimmed, source: "manual" })
-    setOpen(false)
+    setLocation({ city: trimmed, source: "manual" });
+    setOpen(false);
   }
 
   function handleGPS() {
     if (!navigator.geolocation) {
-      setError("Geolocation not supported by your browser")
-      return
+      setError("Geolocation not supported by your browser");
+      return;
     }
-    setLoading(true)
-    setError("")
+    setLoading(true);
+    setError("");
 
     navigator.geolocation.getCurrentPosition(
       async (pos) => {
         try {
-          const { latitude, longitude } = pos.coords
+          const { latitude, longitude } = pos.coords;
           const res = await fetch(
             `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}&zoom=10`,
-          )
-          const data = await res.json()
+          );
+          const data = await res.json();
           const cityName =
             data?.address?.city ||
             data?.address?.town ||
             data?.address?.village ||
             data?.address?.county ||
-            "Your area"
-          const stateName = data?.address?.state || ""
-          setLocation({ city: cityName, state: stateName, source: "gps" })
-          setOpen(false)
+            "Your area";
+          const stateName = data?.address?.state || "";
+          setLocation({ city: cityName, state: stateName, source: "gps" });
+          setOpen(false);
         } catch {
-          setError("Could not detect city. Please type it manually.")
-          setLoading(false)
+          setError("Could not detect city. Please type it manually.");
+          setLoading(false);
         }
       },
       () => {
-        setError("Location access denied. Please type your city manually.")
-        setLoading(false)
+        setError("Location access denied. Please type your city manually.");
+        setLoading(false);
       },
       { timeout: 10000 },
-    )
+    );
   }
 
   return (
@@ -95,8 +95,8 @@ export function LocationPrompt() {
             <button
               type="button"
               onClick={() => {
-                setLocation({ city: "Mumbai", source: "manual" })
-                setOpen(false)
+                setLocation({ city: "Mumbai", source: "manual" });
+                setOpen(false);
               }}
               className="absolute right-3 top-3 flex size-8 items-center justify-center rounded-full text-muted-foreground hover:bg-accent"
               aria-label="Close"
@@ -122,8 +122,8 @@ export function LocationPrompt() {
                   type="text"
                   value={city}
                   onChange={(e) => {
-                    setCity(e.target.value)
-                    setError("")
+                    setCity(e.target.value);
+                    setError("");
                   }}
                   onKeyDown={(e) => e.key === "Enter" && handleManual()}
                   placeholder="Enter your city name"
@@ -168,5 +168,5 @@ export function LocationPrompt() {
         </>
       )}
     </AnimatePresence>
-  )
+  );
 }

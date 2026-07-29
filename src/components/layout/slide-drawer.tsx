@@ -1,38 +1,53 @@
-"use client"
+"use client";
 
-import { useEffect } from "react"
-import Link from "next/link"
-import { motion, AnimatePresence } from "framer-motion"
-import { useSession, signOut } from "next-auth/react"
-import { X, Home, Grid3X3, ShoppingBag, User, LogIn, HelpCircle, LogOut, Store, Heart, ShieldCheck, LayoutDashboard } from "lucide-react"
-import { cn } from "@/lib/utils"
-import { springSlideIn, fadeFast, fadeIn } from "@/lib/motion"
+import { useEffect } from "react";
+import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
+import { useSession, signOut } from "next-auth/react";
+import {
+  X,
+  Home,
+  Grid3X3,
+  ShoppingBag,
+  User,
+  LogIn,
+  HelpCircle,
+  LogOut,
+  Store,
+  Heart,
+  ShieldCheck,
+  LayoutDashboard,
+} from "lucide-react";
+import { cn } from "@/lib/utils";
+import { springSlideIn, fadeFast, fadeIn } from "@/lib/motion";
 
 interface LinkItem {
-  label: string
-  href: string
-  icon: typeof Home
+  label: string;
+  href: string;
+  icon: typeof Home;
 }
 
 interface SlideDrawerProps {
-  open: boolean
-  onClose: () => void
+  open: boolean;
+  onClose: () => void;
 }
 
 export function SlideDrawer({ open, onClose }: SlideDrawerProps) {
-  const { data: session } = useSession()
+  const { data: session } = useSession();
 
   useEffect(() => {
     if (open) {
-      document.body.style.overflow = "hidden"
+      document.body.style.overflow = "hidden";
     } else {
-      document.body.style.overflow = ""
+      document.body.style.overflow = "";
     }
-    return () => { document.body.style.overflow = "" }
-  }, [open])
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
 
-  const user = session?.user
-  const role = user?.role
+  const user = session?.user;
+  const role = user?.role;
 
   const navLinks: LinkItem[] = !user
     ? [
@@ -57,7 +72,11 @@ export function SlideDrawer({ open, onClose }: SlideDrawerProps) {
             { label: "Account", href: "/account", icon: User },
             { label: "Orders", href: "/orders", icon: ShoppingBag },
             { label: "Help", href: "/help", icon: HelpCircle },
-            { label: "Retailer Dashboard", href: "/retailer/dashboard", icon: LayoutDashboard },
+            {
+              label: "Retailer Dashboard",
+              href: "/retailer/dashboard",
+              icon: LayoutDashboard,
+            },
           ]
         : [
             { label: "Home", href: "/", icon: Home },
@@ -66,8 +85,12 @@ export function SlideDrawer({ open, onClose }: SlideDrawerProps) {
             { label: "Orders", href: "/orders", icon: ShoppingBag },
             { label: "Wishlist", href: "/wishlist", icon: Heart },
             { label: "Help", href: "/help", icon: HelpCircle },
-            { label: "Become a Retailer", href: "/become-a-retailer", icon: Store },
-          ]
+            {
+              label: "Become a Retailer",
+              href: "/become-a-retailer",
+              icon: Store,
+            },
+          ];
 
   return (
     <AnimatePresence>
@@ -102,7 +125,9 @@ export function SlideDrawer({ open, onClose }: SlideDrawerProps) {
                   {user?.name?.charAt(0) ?? "U"}
                 </div>
                 <div>
-                  <p className="text-sm font-semibold">{user?.name ?? "Guest"}</p>
+                  <p className="text-sm font-semibold">
+                    {user?.name ?? "Guest"}
+                  </p>
                   <p className="text-xs text-muted-foreground">
                     {user?.email ?? "Sign in to your account"}
                   </p>
@@ -138,23 +163,38 @@ export function SlideDrawer({ open, onClose }: SlideDrawerProps) {
 
             <div className="border-t border-border px-3 py-4">
               {user ? (
-                <button
-                  type="button"
-                  onClick={async () => { await signOut({ redirect: false }); window.location.href = "/" }}
-                  className={cn(
-                    "flex w-full items-center justify-center gap-2 rounded-xl border border-destructive/20 py-3 text-sm font-medium text-destructive",
-                    "active:scale-[0.97] transition-transform",
-                  )}
-                >
-                  <LogOut className="size-4" />
-                  Sign Out
-                </button>
+                <div className="space-y-3">
+                  <Link
+                    href="/become-a-retailer"
+                    onClick={onClose}
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3 text-sm font-semibold text-primary-foreground active:scale-[0.97] transition-transform"
+                  >
+                    <Store className="size-4" />
+                    Become a Retailer
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      await signOut({ redirect: false });
+                      window.location.href = "/";
+                    }}
+                    className={cn(
+                      "flex w-full items-center justify-center gap-2 rounded-xl border border-destructive/20 py-3 text-sm font-medium text-destructive",
+                      "active:scale-[0.97] transition-transform",
+                    )}
+                  >
+                    <LogOut className="size-4" />
+                    Sign Out
+                  </button>
+                </div>
               ) : (
                 <div className="space-y-2">
                   <button
                     type="button"
                     onClick={() => {
-                      window.location.href = "/login?callbackUrl=" + encodeURIComponent(window.location.pathname)
+                      window.location.href =
+                        "/login?callbackUrl=" +
+                        encodeURIComponent(window.location.pathname);
                     }}
                     className={cn(
                       "flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3 text-sm font-semibold text-primary-foreground",
@@ -178,5 +218,5 @@ export function SlideDrawer({ open, onClose }: SlideDrawerProps) {
         </>
       )}
     </AnimatePresence>
-  )
+  );
 }

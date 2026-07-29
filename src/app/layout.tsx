@@ -1,12 +1,12 @@
-import type { Metadata, Viewport } from "next"
-import { SessionProvider } from "next-auth/react"
-import "./globals.css"
+import type { Metadata, Viewport } from "next";
+import { SessionProvider } from "next-auth/react";
+import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Zoeport",
   description: "Zoeport — modern platform",
   icons: { icon: "/favicon.ico" },
-}
+};
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -18,12 +18,12 @@ export const viewport: Viewport = {
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
     { media: "(prefers-color-scheme: dark)", color: "#0f172a" },
   ],
-}
+};
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode
+  children: React.ReactNode;
 }>) {
   return (
     <html lang="en" className="h-full antialiased">
@@ -31,5 +31,5 @@ export default function RootLayout({
         <SessionProvider>{children}</SessionProvider>
       </body>
     </html>
-  )
+  );
 }
