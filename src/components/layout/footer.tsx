@@ -2,8 +2,6 @@ import Link from "next/link"
 import { Facebook, Instagram, Twitter, Youtube, Mail, Phone, MapPin, ChevronRight } from "lucide-react"
 
 const categories = [
-  { name: "Fruits & Vegetables", href: "/categories/fruits-vegetables" },
-  { name: "Dairy & Breakfast", href: "/categories/dairy-breakfast" },
   { name: "Munchies & Snacks", href: "/categories/munchies-snacks" },
   { name: "Beverages", href: "/categories/beverages" },
   { name: "Instant & Frozen", href: "/categories/instant-frozen-food" },
