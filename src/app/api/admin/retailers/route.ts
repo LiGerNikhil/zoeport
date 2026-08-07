@@ -2,6 +2,9 @@ import { NextResponse } from "next/server"
 import { auth } from "@/lib/auth/auth"
 import { connectToDatabase } from "@/lib/db/connect"
 import { Retailer } from "@/lib/db/models/retailer"
+import { RetailerCategory } from "@/lib/db/models/retailer-category"
+import { User } from "@/lib/db/models/user"
+import bcrypt from "bcryptjs"
 
 function serialize(doc: unknown) {
   return JSON.parse(JSON.stringify(doc))
@@ -111,6 +114,104 @@ export async function GET(req: Request) {
   })
 }
 
-export async function POST() {
-  return NextResponse.json({ error: "Method Not Allowed" }, { status: 405 })
+export async function POST(req: Request) {
+  const session = await auth()
+  if (!session || session.user.role !== "admin") {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 })
+  }
+
+  await connectToDatabase()
+
+  const body = await req.json()
+  const {
+    fullName,
+    email,
+    password,
+    phone,
+    businessName,
+    gstNumber,
+    panNumber,
+    businessType,
+    category,
+    yearsInBusiness,
+    website,
+    addressLine1,
+    addressLine2,
+    city,
+    state,
+    country,
+    pincode,
+    documents,
+    selectedCategories,
+    commissionRate,
+    status,
+  } = body
+
+  if (!fullName || !email || !password || !businessName || !gstNumber || !panNumber || !businessType || !category || !addressLine1 || !city || !state || !pincode) {
+    return NextResponse.json({ error: "Missing required fields" }, { status: 400 })
+  }
+
+  if (password.length < 6) {
+    return NextResponse.json({ error: "Password must be at least 6 characters" }, { status: 400 })
+  }
+
+  const existing = await User.findOne({ email: email.toLowerCase() })
+  if (existing) {
+    return NextResponse.json({ error: "Email already in use" }, { status: 409 })
+  }
+
+  const allowedStatuses = ["pending", "under_review", "approved", "rejected", "suspended"]
+  const retailerStatus: "pending" | "under_review" | "approved" | "rejected" | "suspended" =
+    allowedStatuses.includes(status) ? status : "approved"
+
+  const hashedPassword = await bcrypt.hash(password, 12)
+
+  const user = await User.create({
+    name: fullName,
+    email: email.toLowerCase(),
+    password: hashedPassword,
+    phone: phone || "",
+    role: retailerStatus === "approved" ? "retailer" : "customer",
+    isActive: true,
+  })
+
+  const retailer = await Retailer.create({
+    user: user._id,
+    status: retailerStatus,
+    businessName,
+    gstNumber,
+    panNumber,
+    businessType,
+    category,
+    yearsInBusiness: Number(yearsInBusiness) || 0,
+    website: website || "",
+    addressLine1,
+    addressLine2: addressLine2 || "",
+    city,
+    state,
+    country: country || "India",
+    pincode,
+    documents: documents || {},
+    commissionRate: Number(commissionRate) >= 0 && Number(commissionRate) <= 100 ? Number(commissionRate) : 10,
+    approvedBy: retailerStatus === "approved" ? session.user.id : undefined,
+    approvedAt: retailerStatus === "approved" ? new Date() : undefined,
+  })
+
+  if (Array.isArray(selectedCategories) && selectedCategories.length > 0) {
+    const categoryDocs = selectedCategories.map((categoryId: string) => ({
+      retailer: retailer._id,
+      category: categoryId,
+      status: retailerStatus === "approved" ? ("approved" as const) : ("pending" as const),
+      requestedAt: new Date(),
+      approvedAt: retailerStatus === "approved" ? new Date() : undefined,
+      approvedBy: retailerStatus === "approved" ? session.user.id : undefined,
+    }))
+    await RetailerCategory.insertMany(categoryDocs)
+  }
+
+  return NextResponse.json({
+    success: true,
+    retailer: serialize(retailer),
+    message: "Retailer created successfully",
+  })
 }

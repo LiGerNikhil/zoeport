@@ -2,7 +2,6 @@ import { connectToDatabase } from "@/lib/db/connect";
 import { Category } from "@/lib/db/models/category";
 import { Product } from "@/lib/db/models/product";
 import { Banner } from "@/lib/db/models/banner";
-import Link from "next/link";
 import { BannerCarousel } from "@/components/customer/banner-carousel";
 import { CategoryChips } from "@/components/customer/category-chips";
 import { ProductShelf } from "@/components/customer/product-shelf";
@@ -11,6 +10,10 @@ import { ValueProps } from "@/components/customer/value-props";
 import { PromoBanner } from "@/components/customer/promo-banner";
 import { Container } from "@/components/layout/container";
 import { TopPicks } from "@/components/customer/top-picks";
+import { GlobalFindsSection, GlobalFindsSectionSkeleton } from "@/components/customer/global-finds-section";
+import { TopRetailersSection } from "@/components/customer/top-retailers-section";
+import { fetchAllProducts, transformProducts, deriveCategories } from "@/lib/dummyjson";
+import { Suspense } from "react";
 
 function serialize(doc: unknown) {
   return JSON.parse(JSON.stringify(doc));
@@ -83,6 +86,14 @@ export default async function CustomerHomePage() {
         <ProductShelf title="Best Sellers" products={bestSellers} />
       )}
 
+      {/* Global Finds (DummyJSON API products) */}
+      <Suspense fallback={<GlobalFindsSectionSkeleton />}>
+        <GlobalFindsServerSection />
+      </Suspense>
+
+      {/* Shop with our Top Retailers */}
+      <TopRetailersSection products={products} />
+
       {/* Deals promo + products */}
       {deals.length > 0 && (
         <>
@@ -93,32 +104,6 @@ export default async function CustomerHomePage() {
 
       {/* Value props */}
       <ValueProps />
-
-      {/* Become a retailer CTA */}
-      <section className="rounded-3xl border border-border bg-surface p-5 shadow-sm md:p-6">
-        <div className="flex flex-col gap-4 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-primary">
-              Sell on Zoeport
-            </p>
-            <h2 className="mt-2 text-xl font-bold text-foreground">
-              Grow your store with Zoeport
-            </h2>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Join our retailer network and bring your products to customers
-              across the city.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 gap-3 sm:flex sm:items-center sm:justify-end">
-            <Link
-              href="/become-a-retailer"
-              className="inline-flex h-12 items-center justify-center rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
-            >
-              Become a retailer
-            </Link>
-          </div>
-        </div>
-      </section>
 
       {/* Category shelves */}
       <div className="space-y-6 md:space-y-8">
@@ -146,4 +131,21 @@ export default async function CustomerHomePage() {
       )}
     </Container>
   );
+}
+
+async function GlobalFindsServerSection() {
+  try {
+    const apiProducts = await fetchAllProducts();
+    const products = transformProducts(apiProducts);
+    const categories = deriveCategories(apiProducts);
+
+    return (
+      <GlobalFindsSection
+        products={products}
+        categories={categories}
+      />
+    );
+  } catch {
+    return null;
+  }
 }

@@ -60,13 +60,16 @@ export async function POST(req: Request) {
 
   await connectToDatabase()
 
-  /* ── Stock validation ── */
-  const productIds = items.map((i: { productId: string }) => i.productId)
+  /* ── Stock validation (skips virtual/API products prefixed with "api-") ── */
+  const productIds = items
+    .map((i: { productId: string }) => i.productId)
+    .filter((id: string) => !id.startsWith("api-"))
   const products = await Product.find({ _id: { $in: productIds }, isActive: true }).lean()
 
   const failedItems: { name: string; requested: number; available: number }[] = []
 
   for (const item of items) {
+    if (item.productId.startsWith("api-")) continue
     const product = products.find((p) => p._id.toString() === item.productId)
     if (!product) {
       failedItems.push({ name: item.name, requested: item.quantity, available: 0 })
@@ -79,8 +82,9 @@ export async function POST(req: Request) {
     return NextResponse.json({ success: false, error: "Stock insufficient", failedItems }, { status: 409 })
   }
 
-  /* ── Decrement stock ── */
+  /* ── Decrement stock (MongoDB products only) ── */
   for (const item of items) {
+    if (item.productId.startsWith("api-")) continue
     await Product.updateOne({ _id: item.productId }, { $inc: { stock: -item.quantity } })
   }
 

@@ -14,6 +14,7 @@ import {
   Settings,
   ImageIcon,
   Store,
+  UserPlus,
   ChevronLeft,
   Menu,
   X,
@@ -38,6 +39,7 @@ const navItems: NavItem[] = [
   { label: "Categories", href: "/admin/categories", icon: Grid3X3 },
   { label: "Users", href: "/admin/users", icon: Users },
   { label: "Retailers", href: "/admin/retailers", icon: Store },
+  { label: "Create Retailer", href: "/admin/retailers/create", icon: UserPlus },
   { label: "Banners", href: "/admin/banners", icon: ImageIcon },
   { label: "Settings", href: "/admin/settings", icon: Settings },
 ]
@@ -72,10 +74,12 @@ export function AdminLayoutShell({ children }: { children: ReactNode }) {
     setMobileNavOpen(false)
   }
 
-  const activeItem = navItems.find((item) => {
-    if (item.href === "/admin") return pathname === "/admin"
-    return pathname.startsWith(item.href)
-  })
+  const activeItem = navItems
+    .filter((item) => {
+      if (item.href === "/admin") return pathname === "/admin"
+      return pathname === item.href || pathname.startsWith(item.href + "/")
+    })
+    .sort((a, b) => b.href.length - a.href.length)[0]
 
   return (
     <div className="flex min-h-dvh bg-surface-secondary">

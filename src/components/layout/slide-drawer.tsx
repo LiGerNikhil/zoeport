@@ -13,7 +13,6 @@ import {
   LogIn,
   HelpCircle,
   LogOut,
-  Store,
   Heart,
   ShieldCheck,
   LayoutDashboard,
@@ -54,7 +53,6 @@ export function SlideDrawer({ open, onClose }: SlideDrawerProps) {
         { label: "Home", href: "/", icon: Home },
         { label: "Categories", href: "/categories", icon: Grid3X3 },
         { label: "Help", href: "/help", icon: HelpCircle },
-        { label: "Become a Retailer", href: "/become-a-retailer", icon: Store },
       ]
     : role === "admin"
       ? [
@@ -85,11 +83,6 @@ export function SlideDrawer({ open, onClose }: SlideDrawerProps) {
             { label: "Orders", href: "/orders", icon: ShoppingBag },
             { label: "Wishlist", href: "/wishlist", icon: Heart },
             { label: "Help", href: "/help", icon: HelpCircle },
-            {
-              label: "Become a Retailer",
-              href: "/become-a-retailer",
-              icon: Store,
-            },
           ];
 
   return (
@@ -164,14 +157,6 @@ export function SlideDrawer({ open, onClose }: SlideDrawerProps) {
             <div className="border-t border-border px-3 py-4">
               {user ? (
                 <div className="space-y-3">
-                  <Link
-                    href="/become-a-retailer"
-                    onClick={onClose}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3 text-sm font-semibold text-primary-foreground active:scale-[0.97] transition-transform"
-                  >
-                    <Store className="size-4" />
-                    Become a Retailer
-                  </Link>
                   <button
                     type="button"
                     onClick={async () => {

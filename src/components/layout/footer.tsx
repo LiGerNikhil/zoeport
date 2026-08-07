@@ -19,7 +19,6 @@ const quickLinks = [
   { name: "Terms of Service", href: "/terms" },
   { name: "Privacy Policy", href: "/privacy" },
   { name: "Refund Policy", href: "/refund" },
-  { name: "Become a Retailer", href: "/become-a-retailer" },
 ]
 
 export function Footer() {

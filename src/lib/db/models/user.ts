@@ -36,7 +36,7 @@ export interface IUser extends Document {
   email: string
   password: string
   phone?: string
-  role: "customer" | "admin"
+  role: "customer" | "admin" | "retailer"
   avatar?: string
   isActive: boolean
   addresses: IAddress[]
