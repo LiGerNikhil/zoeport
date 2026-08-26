@@ -141,7 +141,7 @@ const sections = [
   {
     title: "General Information Disclosures",
     bullets: [
-      "To our subsidiaries and affiliates, which are entities under common ownership or control of our ultimate parent company Zomato Limited.",
+      "To our subsidiaries and affiliates, which are entities under common ownership or control of our ultimate parent company Zoeport.",
       "To contractors, sellers, suppliers, advertisers/service providers who are typically bound by contractual obligations to keep personal information confidential and use it only for the purposes for which we disclose it to them.",
       "To an actual or potential buyer or other successor in the event of a merger, divestiture, restructuring, reorganization, dissolution or other sale or transfer of some or all of Zoeport's assets, whether as a going concern or as part of bankruptcy, liquidation or similar proceeding, in which personal information held by Zoeport about the users of our Services are among the assets transferred.",
       "To third-parties, including suppliers, to market their products or services to you if you have consented to receive the promotional updates. We contractually require these third-parties to keep personal information confidential and use it only for the purposes for which we disclose it to them.",

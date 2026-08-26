@@ -1,5 +1,14 @@
-import Link from "next/link"
-import { Facebook, Instagram, Twitter, Youtube, Mail, Phone, MapPin, ChevronRight } from "lucide-react"
+import Link from "next/link";
+import {
+  Facebook,
+  Instagram,
+  Twitter,
+  Youtube,
+  Mail,
+  Phone,
+  MapPin,
+  ChevronRight,
+} from "lucide-react";
 
 const categories = [
   { name: "Munchies & Snacks", href: "/categories/munchies-snacks" },
@@ -10,7 +19,7 @@ const categories = [
   { name: "Kitchen Staples", href: "/categories/kitchen-staples" },
   { name: "Personal Care", href: "/categories/personal-care" },
   { name: "Health & Wellness", href: "/categories/health-wellness" },
-]
+];
 
 const quickLinks = [
   { name: "About Us", href: "/about" },
@@ -19,7 +28,7 @@ const quickLinks = [
   { name: "Terms of Service", href: "/terms" },
   { name: "Privacy Policy", href: "/privacy" },
   { name: "Refund Policy", href: "/refund" },
-]
+];
 
 export function Footer() {
   return (
@@ -37,7 +46,8 @@ export function Footer() {
               />
             </Link>
             <p className="text-sm leading-relaxed text-emerald-200/70">
-              Your everyday essentials delivered in minutes. Fresh groceries, household items, and more — right to your doorstep.
+              Your everyday essentials delivered in minutes. Fresh groceries,
+              household items, and more — right to your doorstep.
             </p>
           </div>
 
@@ -90,16 +100,30 @@ export function Footer() {
               <ul className="space-y-3">
                 <li className="flex items-start gap-2.5 text-sm text-emerald-200/70">
                   <MapPin className="mt-0.5 size-4 shrink-0 text-emerald-400" />
-                  <span>Noida, Uttar Pradesh, India</span>
+                  <address className="min-w-0 not-italic text-xs leading-relaxed sm:text-sm">
+                    <span className="block font-medium text-emerald-100">
+                      G-34, First Floor
+                    </span>
+                    <span className="block">Unnamed Road, Sector 3</span>
+                    <span className="block">Near Denz</span>
+                    <span className="block">Noida, Gautambuddha Nagar</span>
+                    <span className="block">Uttar Pradesh - 201301, India</span>
+                  </address>
                 </li>
                 <li>
-                  <Link href="tel:+918796860766" className="flex items-center gap-2.5 text-sm text-emerald-200/70 transition-colors hover:text-emerald-200">
+                  <Link
+                    href="tel:+918796860766"
+                    className="flex items-center gap-2.5 text-sm text-emerald-200/70 transition-colors hover:text-emerald-200"
+                  >
                     <Phone className="size-4 shrink-0 text-emerald-400" />
                     +91 87968 60766
                   </Link>
                 </li>
                 <li>
-                  <Link href="mailto:info@zoeport.com" className="flex items-center gap-2.5 text-sm text-emerald-200/70 transition-colors hover:text-emerald-200">
+                  <Link
+                    href="mailto:info@zoeport.com"
+                    className="flex items-center gap-2.5 text-sm text-emerald-200/70 transition-colors hover:text-emerald-200"
+                  >
                     <Mail className="size-4 shrink-0 text-emerald-400" />
                     info@zoeport.com
                   </Link>
@@ -144,13 +168,22 @@ export function Footer() {
             &copy; {new Date().getFullYear()} Zoeport. All rights reserved.
           </p>
           <div className="flex items-center gap-4 text-xs text-emerald-300/50">
-            <Link href="/privacy" className="hover:text-emerald-200 transition-colors">
+            <Link
+              href="/privacy"
+              className="hover:text-emerald-200 transition-colors"
+            >
               Privacy
             </Link>
-            <Link href="/terms" className="hover:text-emerald-200 transition-colors">
+            <Link
+              href="/terms"
+              className="hover:text-emerald-200 transition-colors"
+            >
               Terms
             </Link>
-            <Link href="/refund" className="hover:text-emerald-200 transition-colors">
+            <Link
+              href="/refund"
+              className="hover:text-emerald-200 transition-colors"
+            >
               Refund
             </Link>
           </div>
@@ -170,5 +203,5 @@ export function Footer() {
         </div>
       </div>
     </footer>
-  )
+  );
 }
